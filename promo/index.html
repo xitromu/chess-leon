@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#dcd2ff">
+<meta name="description" content="Проморолик игры «Шахматы с Леоном» — вертикальная версия 720×1280 и полная 1080×1920.">
+<title>Шахматы с Леоном — проморолик</title>
+<style>
+  :root{
+    --bg1:#e6dcff; --bg2:#bfe3ff; --ink:#3d2f7a; --ink2:#6b5aa6;
+    --card:#ffffff; --accent:#7c5cff;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; min-height:100vh; color:var(--ink);
+    font:17px/1.5 Nunito,'Trebuchet MS',system-ui,sans-serif;
+    background:linear-gradient(160deg,var(--bg1),var(--bg2) 60%,#e9f5ff);
+  }
+  a{color:var(--accent);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .top{display:flex;align-items:center;gap:10px;padding:16px 20px;max-width:920px;margin:0 auto}
+  .top .brand{font-weight:800;letter-spacing:.01em}
+  .top .back{margin-left:auto;font-size:15px}
+  main{max-width:920px;margin:0 auto;padding:4px 16px 40px;text-align:center}
+  h1{font-size:clamp(22px,4.2vw,34px);margin:8px 0 4px;line-height:1.2}
+  .sub{margin:0 0 22px;color:var(--ink2);font-size:15px}
+  .grid{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:26px}
+  .item{background:var(--card);border-radius:20px;padding:14px;box-shadow:0 14px 40px #4b3a8f22;max-width:100%}
+  .item h2{font-size:16px;margin:0 0 10px;color:var(--ink2);font-weight:700}
+  .frame{background:#000;border-radius:14px;overflow:hidden;margin:0 auto}
+  video{
+    display:block; height:min(68vh,640px); width:auto; max-width:100%;
+    aspect-ratio:9/16; background:#000;
+  }
+  .meta{margin-top:10px;font-size:13.5px;color:var(--ink2)}
+  .meta b{color:var(--ink)}
+  .links{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:26px}
+  .btn{
+    display:inline-block;padding:9px 16px;border-radius:999px;font-size:15px;font-weight:700;
+    background:#ffffffaa;border:1px solid #7c5cff33;color:var(--ink);
+  }
+  .btn:hover{background:#fff;text-decoration:none}
+  .btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+  .btn.primary:hover{filter:brightness(1.06);background:var(--accent)}
+  footer{text-align:center;padding:0 16px 28px;font-size:13px;color:#6b5aa6aa}
+  @media(max-width:520px){ video{height:auto;width:100%} }
+</style>
+</head>
+<body>
+<header class="top">
+  <span class="brand">Шахматы с Леоном</span>
+  <a class="back" href="../">Играть →</a>
+</header>
+
+<main>
+  <h1>Проморолик «Шахматы с Леоном»</h1>
+  <p class="sub">Вертикальная версия для телефона, со звуком</p>
+
+  <div class="grid">
+    <section class="item">
+      <h2>720p — для телефона</h2>
+      <div class="frame">
+        <video controls playsinline preload="metadata"
+               poster="poster-chess-leon.jpg"
+               width="720" height="1280">
+          <source src="out/Chess_Leon_promo_720p.mp4" type="video/mp4">
+          Ваш браузер не умеет показывать видео. <a href="out/Chess_Leon_promo_720p.mp4">Скачать MP4</a>.
+        </video>
+      </div>
+      <div class="meta"><b>720×1280</b> · 64 с · <b>11 МиБ</b></div>
+    </section>
+
+    <section class="item">
+      <h2>1080p — полная версия</h2>
+      <div class="frame">
+        <video controls playsinline preload="none"
+               poster="poster-chess-leon.jpg"
+               width="1080" height="1920">
+          <source src="out/Chess_Leon_promo.mp4" type="video/mp4">
+          Ваш браузер не умеет показывать видео. <a href="out/Chess_Leon_promo.mp4">Скачать MP4</a>.
+        </video>
+      </div>
+      <div class="meta"><b>1080×1920</b> · 64 с · <b>24 МиБ</b></div>
+    </section>
+  </div>
+
+  <div class="links">
+    <a class="btn primary" href="../">Играть в «Шахматы с Леоном»</a>
+    <a class="btn" href="out/Chess_Leon_promo_720p.mp4" download>Скачать 720p</a>
+    <a class="btn" href="out/Chess_Leon_promo.mp4" download>Скачать 1080p</a>
+    <a class="btn" href="poster-chess-leon.jpg" download>Постер</a>
+  </div>
+</main>
+
+<footer>Ролик и постер сделаны из материалов игры; лицензия ассетов — CC BY-NC-SA 4.0.</footer>
+</body>
+</html>

@@ -6,6 +6,17 @@
 
 Ссылка: https://xitromu.github.io/chess-leon/
 
+## Проморолик
+
+[![Постер проморолика «Шахматы с Леоном»: Леон и доска](promo/poster-chess-leon.jpg)](https://xitromu.github.io/chess-leon/promo/)
+
+Вертикальная версия для телефона, 64 с, 30 fps, H.264 + AAC, со звуком.
+
+- Смотреть на сайте (плеер): https://xitromu.github.io/chess-leon/promo/ — версии 720p и 1080p
+- 720p: [`promo/out/Chess_Leon_promo_720p.mp4`](promo/out/Chess_Leon_promo_720p.mp4) — 11 МиБ; с сайта: https://xitromu.github.io/chess-leon/promo/out/Chess_Leon_promo_720p.mp4
+- 1080p: [`promo/out/Chess_Leon_promo.mp4`](promo/out/Chess_Leon_promo.mp4) — 24 МиБ; с сайта: https://xitromu.github.io/chess-leon/promo/out/Chess_Leon_promo.mp4
+- Постер: [`promo/poster-chess-leon.jpg`](promo/poster-chess-leon.jpg)
+
 ## Что внутри (версия 2.3)
 
 - **100 уроков** разделами: клетки доски, знакомство с фигурами, правила (шах, мат, пат, рокировка, взятие на проходе),
@@ -52,7 +63,7 @@
 | `voice/` | записи голоса; имя файла — хеш текста (`vkey` в игре, `hkey` в `voice_tool.py`) |
 | `sw.js` | служебный скрипт: страница открывается без интернета, при наличии сети берётся свежая |
 | `PLAN.md` | план: уроки, облик, террариум, призы |
-| `promo/` | программы промо-ролика: съёмка игры (`capture.py`), мультфильм (`story.js`), музыка (`music.py`), сборка (`render.py`); кадры и готовое видео в репозиторий не входят |
+| `promo/` | программы промо-ролика: съёмка игры (`capture.py`), мультфильм (`story.js`), музыка (`music.py`), сборка (`render.py`); готовые ролики — `promo/out/`, страница с плеером — `promo/index.html`, постер — `promo/poster-chess-leon.jpg` |
 | `tools/` | сборка картинок (`build_art.py`, рисунки — Stable Diffusion XL, `make_art.py`), автопрогон уроков (`autorun.js`), проверка голоса устройства (`tts_check.html`), запись голоса (`voice_collect.py` собирает фразы, `voice_build.py` записывает новые, `voice_stress.txt` — ударения, `voice_test.py` проверяет все режимы) |
 | `mockups/` | макеты оформления, по которым выбирали вид (не нужны для игры); исходные рисунки `mockups/art/` в репозиторий не входят; `mockups/sounds/` — образец звуков букашек |
 
