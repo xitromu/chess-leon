@@ -6,6 +6,8 @@
 
 Ссылка: https://xitromu.github.io/chess-leon/
 
+- Последний релиз: https://github.com/xitromu/chess-leon/releases/latest
+
 ## Проморолик
 
 [![Постер проморолика «Шахматы с Леоном»: Леон и доска](promo/poster-chess-leon.jpg)](https://xitromu.github.io/chess-leon/promo/)
