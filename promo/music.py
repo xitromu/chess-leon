@@ -79,31 +79,51 @@ ROOT = {'C': (36, 43), 'Am': (33, 40), 'F': (29, 36), 'G': (31, 38), 'Dm': (38, 
 
 # bar: chord(s) and the melody (beat, midi note)
 A = [
-    ('C', [(0, 67), (1, 64), (1.5, 67), (2, 72), (3, 67)]),
-    ('Am', [(0, 69), (1, 64), (1.5, 69), (2, 72), (3, 69)]),
-    ('F', [(0, 65), (.5, 69), (1, 72), (2, 77), (3, 76), (3.5, 74)]),
-    ('G', [(0, 74), (1, 71), (2, 67), (3.5, 67)]),
-    ('C', [(0, 72), (1, 76), (1.5, 72), (2, 79), (3, 76)]),
-    ('Am', [(0, 76), (1, 72), (1.5, 76), (2, 81), (3, 79)]),
-    ('Dm', [(0, 77), (1, 74), (2, 79), (2.5, 77), (3, 74), (3.5, 71)]),
-    ('C', [(0, 72), (1, 79), (2, 84)]),
+    ('G', [67, 71, 74, 76, 74, 71, 69, 67]),
+    ('Em', [64, 67, 71, 74, 76, 74, 71, 67]),
+    ('Am', [69, 72, 76, 79, 76, 74, 72, 69]),
+    ('G', [71, 74, 79, 78, 76, 74, 71, 69]),
+    ('C', [72, 76, 79, 81, 79, 76, 74, 72]),
+    ('Am', [76, 72, 69, 67, 69, 72, 74, 76]),
+    ('G', [74, 71, 67, 66, 67, 69, 71, 74]),
+    ('G', [79, 76, 74, 71, 69, 71, 74, 67]),
 ]
 B = [
-    ('F', [(0, 81), (.5, 79), (1, 77), (2, 72), (3, 77)]),
-    ('G', [(0, 79), (.5, 77), (1, 74), (2, 71), (3, 74)]),
-    ('Em', [(0, 76), (.5, 79), (1, 83), (2, 79), (3, 76)]),
-    ('Am', [(0, 81), (1, 76), (2, 72), (3, 69)]),
-    ('F', [(0, 77), (1, 81), (1.5, 84), (2, 81), (3, 77)]),
-    ('G', [(0, 79), (1, 83), (1.5, 86), (2, 83), (3, 79)]),
-    ('C', [(0, 84), (1, 79), (2, 76), (3, 72)]),
-    ('G7', [(0, 74), (.5, 74), (1, 74), (2, 79)]),
+    ('C', [76, 79, 84, 83, 81, 79, 76, 74]),
+    ('Em', [79, 78, 76, 74, 71, 74, 76, 79]),
+    ('Am', [81, 79, 76, 72, 74, 76, 79, 81]),
+    ('G', [79, 74, 71, 69, 71, 74, 78, 79]),
+    ('C', [84, 79, 76, 74, 76, 79, 81, 79]),
+    ('Am', [81, 76, 72, 69, 72, 74, 76, 79]),
+    ('G', [78, 79, 74, 71, 69, 71, 74, 78]),
+    ('G', [79, 76, 74, 71, 69, 67, 66, 67]),
 ]
 
 
 def music(total):
     n = int((total + 1) * RATE)
     left, right = np.zeros(n, np.float32), np.zeros(n, np.float32)
-    rng = np.random.default_rng(5)
+    rng = np.random.default_rng(89)
+    beat = 60 / 128
+    rhythm = (0, .5, .75, 1.5, 2, 2.5, 3.25, 3.5)
+    form = A + B
+
+    def keys(freq, duration=.20):
+        t = np.arange(int(duration * RATE)) / RATE
+        tone = np.sin(2 * np.pi * freq * t) + .28 * np.sin(4 * np.pi * freq * t)
+        tone += .10 * np.sin(6 * np.pi * freq * t)
+        envelope = np.minimum(1, t / .003) * np.minimum(1, (duration - t) / .012) * np.exp(-t / .12)
+        return (tone * envelope).astype(np.float32)
+
+    def bass(freq):
+        t = np.arange(int(.25 * RATE)) / RATE
+        tone = np.sin(2 * np.pi * freq * t) + .35 * np.sin(4 * np.pi * freq * t)
+        return (tone * np.minimum(1, t / .004) * np.exp(-t / .09) * np.minimum(1, (.25 - t) / .01)).astype(np.float32)
+
+    def kick():
+        t = np.arange(int(.22 * RATE)) / RATE
+        phase = 2 * np.pi * (48 * t + 4.0 * (1 - np.exp(-t * 35)))
+        return (np.sin(phase) * np.exp(-t / .05) * np.minimum(1, t / .002)).astype(np.float32)
 
     def put(sound, at, gain, pan=0.0):
         i = int(at * RATE)
@@ -113,54 +133,35 @@ def music(total):
         left[i:i + len(s)] += s * (1 - max(0.0, pan))
         right[i:i + len(s)] += s * (1 + min(0.0, pan))
 
-    def when(bar_start, beat):                         # off-beats are swung
-        whole = np.floor(beat)
-        return bar_start + (beat + (SWING if abs(beat - whole - .5) < .01 else 0)) * BEAT
+    for step in range(8):
+        put(woodblock(1400 if step % 2 else 1050), step * .5, .12)
+    put(bassoon(mhz(40), .9), 0, .07)
+    put(bassoon(mhz(39), .9), 1.0, .07)
+    put(bassoon(mhz(38), 1.4), 2.0, .06)
 
-    # the two boring bars: a clock and a sleepy bassoon
-    for b in range(8):
-        put(woodblock(1400 if b % 2 else 1050), b * BEAT, .35)
-    put(bassoon(mhz(40), .9), 0, .13)
-    put(bassoon(mhz(39), .9), 1.0, .13)
-    put(bassoon(mhz(38), 1.4), 2.0, .12)
-
-    # the band: 30 bars from second 4, A A B A; the first 8 bars lighter, the last ones with bells
-    form = (A + B + A + B)[:30]
-    n_uke = 0
-    for b, (ch, tune) in enumerate(form):
-        t0 = 4 + b * 2.0
-        last = b == len(form) - 1
-        # ukulele strum: down, down-up, up-down-up
-        for beat, up, g in ((0, 0, 1), (1, 0, .9), (1.5, 1, .6), (2.5, 1, .7), (3, 0, .9), (3.5, 1, .6)):
-            if last and beat > 0:
-                continue
-            strings = UKE[ch][::-1] if up else UKE[ch]
-            for i, m in enumerate(strings):
-                n_uke += 1
-                put(pluck(mhz(m), .7, .55, seed=n_uke % 7), when(t0, beat) + i * .009, .085 * g, pan=-.25)
-        # tuba: root and fifth
-        r1, r2 = ROOT[ch]
-        put(tuba(mhz(r1 + 12)), t0, .17)
-        if not last:
-            put(tuba(mhz(r2 + 12)), t0 + 2 * BEAT, .15)
-        # the tune
-        for beat, m in tune:
-            at = when(t0, beat)
-            put(marimba(mhz(m)), at, .25, pan=.2)
-            if b >= 8:                                 # bells join later
-                put(glock(mhz(m + 12)), at, .055, pan=.35)
-        # claps on 2 and 4, a shaker on the eighths
-        if b >= 2 and not last:
-            for beat in (1, 3):
-                put(clap(rng), t0 + beat * BEAT, .22, pan=.1)
-            for k in range(8):
-                put(shake(rng), when(t0, k / 2), .07 if k % 2 else .04, pan=-.3)
-    # the last chord, held with bells
-    t0 = 4 + (len(form) - 1) * 2.0
-    for k, m in enumerate((72, 76, 79, 84, 88)):
-        put(glock(mhz(m), 1.8), t0 + .5 + k * .07, .1)
+    drum = kick()
+    for b in range(int(np.ceil(max(0, total - 4) / (4 * beat)))):
+        chord, tune = form[b % len(form)]
+        t0 = 4 + b * 4 * beat
+        root, fifth = ROOT[chord]
+        for step, note in zip((0, .75, 1.5, 2, 2.75, 3.5), (root, root + 12, fifth, root, root + 10, fifth)):
+            put(bass(mhz(note)), t0 + step * beat, .25, -.05)
+        for step in (.5, 1.5, 2.5, 3.5):
+            for i, note in enumerate(UKE[chord]):
+                put(keys(mhz(note), .12), t0 + step * beat + i * .004, .055, -.25)
+        for i, (step, note) in enumerate(zip(rhythm, tune)):
+            put(keys(mhz(note), .22 if i % 3 == 0 else .15), t0 + step * beat, .27 if i % 3 == 0 else .22, .18)
+        for step in (0, 1.75, 2.5):
+            put(drum, t0 + step * beat, .30)
+        for step in (1, 3):
+            put(clap(rng), t0 + step * beat, .12, .08)
+        for k in range(8):
+            put(shake(rng), t0 + k * beat / 2, .04 if k % 2 else .028, -.2)
+        if b % 8 == 7:
+            for step, note in zip((3, 3.25, 3.5, 3.75), (tune[-1], tune[-1] + 2, tune[-1] + 4, tune[-1] + 7)):
+                put(marimba(mhz(note), .16), t0 + step * beat, .15, .3)
     mix = np.stack([left, right])[:, :int(total * RATE)]
-    return (mix / np.max(np.abs(mix))).astype(np.float32)
+    return (mix * (.11 / np.sqrt(np.mean(mix ** 2)))).astype(np.float32)
 
 
 # ---------------------------------------------------------------- comedy noises
